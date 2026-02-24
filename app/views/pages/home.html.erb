@@ -1,2 +1,1280 @@
-<h1>Pages#home</h1>
-<p>Find me in app/views/pages/home.html.erb</p>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CORE RH — SIRH IA de Nouvelle Génération</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ink:#08090d;
+  --ink2:#0d0f16;
+  --ink3:#13151f;
+  --ink4:#1a1d2a;
+  --gold:#c9a84c;
+  --gold2:#e8c97a;
+  --gold3:rgba(201,168,76,0.15);
+  --gold4:rgba(201,168,76,0.06);
+  --gold5:rgba(201,168,76,0.03);
+  --cream:#f0ece0;
+  --cream2:rgba(240,236,224,0.7);
+  --cream3:rgba(240,236,224,0.4);
+  --cream4:rgba(240,236,224,0.12);
+  --cream5:rgba(240,236,224,0.05);
+  --border:rgba(201,168,76,0.12);
+  --border2:rgba(240,236,224,0.08);
+  --cyan:#3de8e8;
+  --cyan2:rgba(61,232,232,0.12);
+  --rose:#e84c6a;
+  --green:#4ce8a0;
+  --font-head:'Syne',sans-serif;
+  --font-body:'Syne',sans-serif;
+  --font-serif:'Cormorant Garamond',serif;
+  --font-mono:'JetBrains Mono',monospace;
+}
+
+html{scroll-behavior:smooth}
+body{
+  background:var(--ink);
+  color:var(--cream);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  cursor:none;
+}
+
+/* ─── CUSTOM CURSOR ─── */
+#cursor{
+  position:fixed;width:10px;height:10px;
+  background:var(--gold);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform 0.1s,width 0.3s,height 0.3s,opacity 0.3s;
+  mix-blend-mode:difference;
+}
+#cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1px solid rgba(201,168,76,0.4);
+  border-radius:50%;pointer-events:none;
+  z-index:9998;transform:translate(-50%,-50%);
+  transition:transform 0.12s cubic-bezier(.25,.46,.45,.94),width 0.3s,height 0.3s;
+}
+body:hover #cursor{opacity:1}
+
+/* ─── GRAIN OVERLAY ─── */
+#grain{
+  position:fixed;inset:0;z-index:9000;
+  pointer-events:none;opacity:0.035;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size:200px 200px;
+}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:64px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 48px;
+  backdrop-filter:blur(24px) saturate(160%);
+  -webkit-backdrop-filter:blur(24px) saturate(160%);
+  background:rgba(8,9,13,0.7);
+  border-bottom:0.5px solid var(--border);
+  transition:all 0.4s;
+}
+.nav-logo{
+  font-family:var(--font-head);font-size:22px;
+  font-weight:800;letter-spacing:0.12em;
+  text-transform:uppercase;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{
+  font-size:12px;font-weight:600;letter-spacing:0.08em;
+  text-transform:uppercase;color:var(--cream3);
+  text-decoration:none;transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--cream)}
+.nav-cta{
+  display:flex;align-items:center;gap:12px;
+}
+.btn-nav{
+  padding:9px 22px;border-radius:2px;
+  font-size:11px;font-weight:700;letter-spacing:0.1em;
+  text-transform:uppercase;cursor:pointer;
+  font-family:var(--font-body);border:none;
+  transition:all 0.3s;
+}
+.btn-outline{
+  background:transparent;color:var(--gold);
+  border:1px solid var(--border);
+}
+.btn-outline:hover{background:var(--gold3);border-color:var(--gold)}
+.btn-solid{
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:var(--ink);
+}
+.btn-solid:hover{transform:translateY(-1px);box-shadow:0 8px 32px rgba(201,168,76,0.3)}
+
+/* ─── HERO ─── */
+#hero{
+  min-height:100vh;position:relative;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:64px 24px 0;
+  overflow:hidden;
+}
+
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(201,168,76,0.04) 1px,transparent 1px);
+  background-size:80px 80px;
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 50%,black 0%,transparent 100%);
+}
+.hero-glow{
+  position:absolute;pointer-events:none;
+  border-radius:50%;filter:blur(100px);
+  animation:glowPulse 6s ease-in-out infinite;
+}
+.glow1{width:700px;height:400px;background:rgba(201,168,76,0.08);top:10%;left:50%;transform:translateX(-50%)}
+.glow2{width:400px;height:400px;background:rgba(61,232,232,0.04);top:30%;left:20%;animation-delay:-2s}
+.glow3{width:300px;height:300px;background:rgba(232,76,106,0.04);top:20%;right:15%;animation-delay:-4s}
+@keyframes glowPulse{0%,100%{opacity:0.6;transform:translateX(-50%) scale(1)}50%{opacity:1;transform:translateX(-50%) scale(1.1)}}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:2px;
+  border:1px solid var(--border);
+  background:var(--gold4);
+  font-size:11px;font-weight:700;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:32px;
+  opacity:0;transform:translateY(16px);
+  animation:fadeUp 0.7s 0.1s forwards;
+}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:badgeDot 1.5s ease-in-out infinite}
+@keyframes badgeDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+
+.hero-title{
+  font-family:var(--font-serif);
+  font-size:clamp(52px,8.5vw,110px);
+  font-weight:300;line-height:1.0;
+  letter-spacing:-0.02em;
+  margin-bottom:16px;
+  opacity:0;transform:translateY(20px);
+  animation:fadeUp 0.9s 0.3s forwards;
+}
+.hero-title em{
+  font-style:italic;
+  background:linear-gradient(135deg,var(--gold2) 0%,var(--gold) 50%,var(--cream) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-tagline{
+  font-family:var(--font-serif);font-style:italic;
+  font-size:clamp(18px,2vw,24px);font-weight:300;
+  color:var(--cream3);letter-spacing:0.02em;
+  margin-bottom:48px;
+  opacity:0;transform:translateY(20px);
+  animation:fadeUp 0.9s 0.5s forwards;
+}
+.hero-ctas{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  opacity:0;transform:translateY(20px);
+  animation:fadeUp 0.9s 0.7s forwards;
+}
+.btn-hero-primary{
+  padding:16px 40px;background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:var(--ink);border:none;border-radius:2px;
+  font-family:var(--font-body);font-size:12px;
+  font-weight:700;letter-spacing:0.12em;text-transform:uppercase;
+  cursor:pointer;transition:all 0.3s;
+  box-shadow:0 0 40px rgba(201,168,76,0.2);
+}
+.btn-hero-primary:hover{transform:translateY(-2px);box-shadow:0 12px 48px rgba(201,168,76,0.35)}
+.btn-hero-ghost{
+  padding:16px 40px;background:transparent;
+  color:var(--cream2);border:1px solid var(--border2);
+  border-radius:2px;font-family:var(--font-body);
+  font-size:12px;font-weight:700;letter-spacing:0.12em;
+  text-transform:uppercase;cursor:pointer;transition:all 0.3s;
+}
+.btn-hero-ghost:hover{border-color:var(--gold);color:var(--gold);background:var(--gold4)}
+
+/* ─── DASHBOARD PREVIEW ─── */
+.hero-visual{
+  margin-top:80px;position:relative;
+  width:100%;max-width:1100px;
+  opacity:0;transform:translateY(40px);
+  animation:fadeUp 1.2s 1s forwards;
+}
+.dashboard-frame{
+  background:var(--ink2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 40px 120px rgba(0,0,0,0.8),0 0 0 0.5px var(--border),inset 0 1px 0 rgba(201,168,76,0.1);
+  position:relative;
+}
+.dashboard-frame::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0.5;
+}
+.dash-topbar{
+  height:44px;background:var(--ink3);
+  border-bottom:1px solid var(--border2);
+  display:flex;align-items:center;
+  justify-content:space-between;padding:0 20px;
+}
+.dash-dots{display:flex;gap:6px}
+.dash-dot{width:10px;height:10px;border-radius:50%}
+.dot-red{background:#e84c6a;opacity:0.8}
+.dot-yellow{background:#c9a84c;opacity:0.8}
+.dot-green{background:#4ce8a0;opacity:0.8}
+.dash-title-bar{font-family:var(--font-mono);font-size:11px;color:var(--cream3);letter-spacing:0.06em}
+.dash-status{
+  display:flex;align-items:center;gap:6px;
+  font-family:var(--font-mono);font-size:10px;color:var(--green)
+}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:badgeDot 2s infinite}
+
+.dash-body{
+  display:grid;grid-template-columns:220px 1fr;
+  min-height:480px;
+}
+.dash-sidebar{
+  background:var(--ink3);border-right:1px solid var(--border2);
+  padding:24px 0;
+}
+.dash-nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 20px;font-size:12px;font-weight:600;
+  letter-spacing:0.04em;color:var(--cream3);
+  cursor:pointer;transition:all 0.2s;border-left:2px solid transparent;
+}
+.dash-nav-item:hover,.dash-nav-item.active{
+  color:var(--gold);background:var(--gold4);
+  border-left-color:var(--gold);
+}
+.dash-nav-icon{font-size:14px;width:18px;text-align:center}
+.dash-section-label{
+  font-family:var(--font-mono);font-size:9px;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--cream4);padding:16px 20px 6px;
+}
+
+.dash-main{padding:28px;display:flex;flex-direction:column;gap:20px}
+.dash-header-row{
+  display:flex;justify-content:space-between;
+  align-items:center;
+}
+.dash-page-title{font-size:18px;font-weight:700;letter-spacing:-0.01em}
+.dash-ai-badge{
+  display:flex;align-items:center;gap:6px;
+  padding:5px 12px;background:var(--cyan2);
+  border:1px solid rgba(61,232,232,0.2);
+  border-radius:2px;font-size:10px;
+  font-weight:700;letter-spacing:0.1em;color:var(--cyan);
+}
+.ai-pulse{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:badgeDot 1s infinite}
+
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi-card{
+  background:var(--ink3);border:1px solid var(--border2);
+  border-radius:8px;padding:16px;
+  transition:border-color 0.3s;
+}
+.kpi-card:hover{border-color:var(--border)}
+.kpi-label{font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--cream3);margin-bottom:8px}
+.kpi-value{font-size:24px;font-weight:800;letter-spacing:-0.02em;line-height:1}
+.kpi-gold{color:var(--gold)}
+.kpi-cyan{color:var(--cyan)}
+.kpi-green{color:var(--green)}
+.kpi-rose{color:var(--rose)}
+.kpi-delta{font-size:10px;color:var(--green);margin-top:4px;font-family:var(--font-mono)}
+
+.chart-row{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.chart-card{
+  background:var(--ink3);border:1px solid var(--border2);
+  border-radius:8px;padding:18px;
+}
+.chart-card-title{font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--cream3);margin-bottom:16px}
+
+.mini-bars{display:flex;align-items:flex-end;gap:4px;height:60px}
+.mini-bar{
+  flex:1;border-radius:2px 2px 0 0;
+  background:linear-gradient(to top,var(--gold),var(--gold2));
+  opacity:0.7;transition:opacity 0.3s;
+  animation:barGrow 1.5s ease-out forwards;
+  transform-origin:bottom;
+}
+.mini-bar:hover{opacity:1}
+@keyframes barGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+.ai-insight{
+  background:var(--ink4);border:1px solid rgba(61,232,232,0.15);
+  border-radius:6px;padding:12px 14px;
+  display:flex;gap:10px;align-items:flex-start;
+}
+.ai-icon{font-size:14px;flex-shrink:0;margin-top:1px}
+.ai-text{font-size:11px;color:var(--cream2);line-height:1.5}
+.ai-text strong{color:var(--cyan);font-weight:700}
+
+.donut-placeholder{
+  width:80px;height:80px;
+  border-radius:50%;margin:0 auto 12px;
+  background:conic-gradient(
+    var(--gold) 0% 42%,
+    var(--cyan) 42% 65%,
+    var(--green) 65% 82%,
+    var(--ink4) 82% 100%
+  );
+  box-shadow:inset 0 0 0 22px var(--ink3);
+}
+.donut-legend{display:flex;flex-direction:column;gap:6px}
+.dl-item{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--cream2)}
+.dl-dot{width:8px;height:8px;border-radius:1px;flex-shrink:0}
+
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal{
+  opacity:0;transform:translateY(30px);
+  transition:opacity 0.8s,transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:0.05s}.d2{transition-delay:0.15s}
+.d3{transition-delay:0.25s}.d4{transition-delay:0.35s}
+.d5{transition-delay:0.45s}.d6{transition-delay:0.55s}
+
+/* ─── SECTIONS ─── */
+.section{padding:140px 48px;max-width:1200px;margin:0 auto}
+.full{max-width:none;padding-left:0;padding-right:0}
+
+.eyebrow{
+  font-family:var(--font-mono);font-size:10px;
+  font-weight:400;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:20px;display:flex;align-items:center;gap:12px;
+}
+.eyebrow::before{content:'';width:24px;height:1px;background:var(--gold)}
+.section-title{
+  font-family:var(--font-serif);
+  font-size:clamp(38px,5vw,64px);
+  font-weight:300;letter-spacing:-0.02em;line-height:1.1;
+  margin-bottom:24px;
+}
+.section-title strong{font-weight:600}
+.section-body{
+  font-size:17px;font-weight:400;
+  color:var(--cream2);line-height:1.75;
+  max-width:580px;
+}
+
+/* ─── DIVIDER ─── */
+.gold-line{
+  width:100%;height:0.5px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0.3;margin:0;
+}
+
+/* ─── FEATURES ─── */
+#features{background:var(--ink2)}
+.features-layout{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:start;padding:140px 80px;
+  max-width:1400px;margin:0 auto;
+}
+.features-sticky{position:sticky;top:100px}
+.feature-cards{display:flex;flex-direction:column;gap:2px}
+.feat-card{
+  padding:28px 32px;background:var(--ink3);
+  border:0.5px solid var(--border2);
+  border-radius:4px;cursor:pointer;
+  transition:all 0.4s;position:relative;overflow:hidden;
+}
+.feat-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:linear-gradient(to bottom,var(--gold2),var(--gold));
+  transform:scaleY(0);transform-origin:top;transition:transform 0.4s;
+}
+.feat-card:hover{background:var(--ink4);border-color:var(--border)}
+.feat-card:hover::before{transform:scaleY(1)}
+.feat-card.active{background:var(--ink4);border-color:var(--border)}
+.feat-card.active::before{transform:scaleY(1)}
+.feat-head{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.feat-icon{
+  width:38px;height:38px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;background:var(--gold4);border:1px solid var(--border);
+}
+.feat-name{font-size:15px;font-weight:700;letter-spacing:-0.01em}
+.feat-desc{font-size:13px;color:var(--cream2);line-height:1.6;font-weight:400}
+
+/* ─── LOGOS MARQUEE ─── */
+#logos{
+  background:var(--ink);
+  border-top:0.5px solid var(--border2);
+  border-bottom:0.5px solid var(--border2);
+  padding:48px 0;overflow:hidden;
+}
+.marquee-wrap{display:flex;gap:0;overflow:hidden}
+.marquee-track{
+  display:flex;gap:64px;align-items:center;
+  animation:marquee 30s linear infinite;white-space:nowrap;
+  flex-shrink:0;
+}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-item{
+  font-family:var(--font-head);font-size:14px;
+  font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--cream3);opacity:0.4;transition:opacity 0.3s;
+  white-space:nowrap;
+}
+.marquee-item:hover{opacity:1;color:var(--gold)}
+.marquee-sep{color:var(--border);font-size:20px;opacity:0.4}
+
+/* ─── MODULES GRID ─── */
+#modules{background:var(--ink)}
+.modules-header{padding:0 0 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.modules-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border2);
+  border:0.5px solid var(--border2);border-radius:8px;overflow:hidden;
+}
+.mod-cell{
+  background:var(--ink2);padding:36px 30px;
+  transition:background 0.3s;cursor:pointer;
+  position:relative;overflow:hidden;
+}
+.mod-cell::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--gold4),transparent);
+  opacity:0;transition:opacity 0.4s;
+}
+.mod-cell:hover{background:var(--ink3)}
+.mod-cell:hover::after{opacity:1}
+.mod-num{
+  font-family:var(--font-mono);font-size:10px;
+  color:var(--cream4);letter-spacing:0.1em;
+  margin-bottom:16px;
+}
+.mod-icon{font-size:28px;margin-bottom:14px;display:block}
+.mod-name{font-size:16px;font-weight:700;letter-spacing:-0.01em;margin-bottom:6px}
+.mod-desc{font-size:12px;color:var(--cream2);line-height:1.6}
+.mod-tag{
+  display:inline-block;margin-top:12px;
+  padding:3px 8px;border-radius:2px;
+  font-size:9px;font-weight:700;letter-spacing:0.1em;
+  text-transform:uppercase;
+  background:var(--gold4);color:var(--gold);
+  border:1px solid var(--border);
+}
+
+/* ─── PRICING ─── */
+#pricing{background:var(--ink2)}
+.pricing-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;margin-top:72px;
+}
+.price-card{
+  background:var(--ink3);padding:44px 36px;
+  border:0.5px solid var(--border2);
+  transition:all 0.4s;position:relative;overflow:hidden;
+}
+.price-card.featured{
+  background:var(--ink4);border-color:var(--border);
+  transform:scaleY(1.02);
+}
+.price-card.featured::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--gold2),var(--gold));
+}
+.price-card:hover{border-color:var(--border);background:var(--ink4)}
+.price-tier{
+  font-family:var(--font-mono);font-size:10px;
+  font-weight:400;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--cream3);margin-bottom:24px;
+}
+.price-amount{
+  font-family:var(--font-serif);font-size:52px;
+  font-weight:300;letter-spacing:-0.03em;line-height:1;
+  margin-bottom:6px;
+}
+.price-amount span{font-size:18px;color:var(--cream3);font-style:italic}
+.price-period{font-size:12px;color:var(--cream3);margin-bottom:32px}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
+.price-features li{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:13px;color:var(--cream2);line-height:1.4;
+}
+.pf-check{color:var(--gold);flex-shrink:0;margin-top:1px}
+.btn-price{
+  width:100%;padding:14px;
+  font-family:var(--font-body);font-size:11px;
+  font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  border-radius:2px;cursor:pointer;transition:all 0.3s;border:none;
+}
+.btn-price-outline{
+  background:transparent;border:1px solid var(--border);
+  color:var(--cream2);
+}
+.btn-price-outline:hover{border-color:var(--gold);color:var(--gold);background:var(--gold4)}
+.btn-price-gold{
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  color:var(--ink);
+}
+.btn-price-gold:hover{box-shadow:0 8px 32px rgba(201,168,76,0.3);transform:translateY(-1px)}
+
+/* ─── TESTIMONIALS ─── */
+#testimonials{background:var(--ink)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:72px}
+.testi-card{
+  background:var(--ink3);border:0.5px solid var(--border2);
+  padding:40px 32px;transition:all 0.3s;
+}
+.testi-card:hover{background:var(--ink4);border-color:var(--border)}
+.testi-quote{
+  font-family:var(--font-serif);font-style:italic;
+  font-size:18px;font-weight:300;line-height:1.6;
+  color:var(--cream2);margin-bottom:28px;
+}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold4),var(--gold3));
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:var(--gold);
+}
+.testi-name{font-size:13px;font-weight:700;letter-spacing:0.02em}
+.testi-role{font-size:11px;color:var(--cream3);margin-top:2px}
+.testi-stars{color:var(--gold);font-size:12px;letter-spacing:1px;margin-bottom:20px}
+
+/* ─── CTA FINAL ─── */
+#cta-final{
+  background:var(--ink2);
+  position:relative;overflow:hidden;
+}
+.cta-inner{
+  padding:160px 80px;text-align:center;
+  max-width:900px;margin:0 auto;position:relative;z-index:1;
+}
+.cta-bg-text{
+  position:absolute;font-family:var(--font-serif);
+  font-size:280px;font-weight:300;font-style:italic;
+  color:var(--cream);opacity:0.018;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;white-space:nowrap;
+  letter-spacing:-0.05em;
+}
+.cta-inner .section-title{margin-bottom:20px}
+.cta-inner .section-body{margin:0 auto 48px;max-width:520px;text-align:center}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.cta-guarantee{
+  margin-top:24px;font-size:12px;color:var(--cream3);
+  font-family:var(--font-mono);letter-spacing:0.08em;
+}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--ink);
+  border-top:0.5px solid var(--border2);
+  padding:72px 80px 48px;
+}
+.footer-top{
+  display:grid;grid-template-columns:2.5fr 1fr 1fr 1fr;
+  gap:80px;margin-bottom:64px;
+}
+.footer-brand-name{
+  font-family:var(--font-head);font-size:24px;
+  font-weight:800;letter-spacing:0.1em;text-transform:uppercase;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:16px;
+}
+.footer-tagline{
+  font-family:var(--font-serif);font-style:italic;
+  font-size:15px;color:var(--cream3);line-height:1.6;
+  max-width:260px;
+}
+.footer-col h5{
+  font-size:10px;font-weight:700;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--cream3);
+  margin-bottom:20px;font-family:var(--font-mono);
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul a{
+  font-size:13px;color:var(--cream3);text-decoration:none;
+  transition:color 0.2s;font-weight:400;
+}
+.footer-col ul a:hover{color:var(--cream)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:32px;border-top:0.5px solid var(--border2);
+  font-size:11px;color:var(--cream4);font-family:var(--font-mono);
+  letter-spacing:0.06em;
+}
+
+/* ─── STATS TICKER ─── */
+#ticker{
+  background:var(--ink3);border-top:0.5px solid var(--border);
+  border-bottom:0.5px solid var(--border);overflow:hidden;
+  padding:0;height:44px;display:flex;align-items:center;
+}
+.ticker-track{
+  display:flex;gap:0;animation:tickerMove 40s linear infinite;
+  white-space:nowrap;align-items:center;
+}
+@keyframes tickerMove{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.tick-item{
+  display:flex;align-items:center;gap:8px;
+  padding:0 32px;font-family:var(--font-mono);
+  font-size:10px;letter-spacing:0.1em;
+  border-right:0.5px solid var(--border2);
+}
+.tick-label{color:var(--cream3)}
+.tick-value{color:var(--gold);font-weight:700}
+.tick-delta{color:var(--green)}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:1024px){
+  .features-layout{grid-template-columns:1fr;padding:80px 32px}
+  .features-sticky{position:static}
+  .modules-header,.pricing-grid,.testi-grid{grid-template-columns:1fr}
+  .modules-grid{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr 1fr;gap:40px}
+  .price-card.featured{transform:none}
+}
+@media(max-width:768px){
+  nav{padding:0 24px}
+  .nav-links{display:none}
+  .section{padding:80px 24px}
+  .modules-grid{grid-template-columns:1fr}
+  .kpi-row{grid-template-columns:1fr 1fr}
+  .chart-row{grid-template-columns:1fr}
+  .dash-body{grid-template-columns:1fr}
+  .dash-sidebar{display:none}
+  footer{padding:48px 24px 32px}
+  .footer-top{grid-template-columns:1fr;gap:32px}
+  .cta-inner{padding:80px 24px}
+}
+</style>
+</head>
+<body>
+
+<div id="grain"></div>
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">CORE RH</div>
+  <ul class="nav-links">
+    <li><a href="#features">Fonctionnalités</a></li>
+    <li><a href="#modules">Modules</a></li>
+    <li><a href="#pricing">Tarifs</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+  </ul>
+  <div class="nav-cta">
+    <button class="btn-nav btn-outline">Connexion</button>
+    <button class="btn-nav btn-solid">Démo gratuite</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow glow1"></div>
+  <div class="hero-glow glow2"></div>
+  <div class="hero-glow glow3"></div>
+
+  <div class="hero-badge">
+    <div class="badge-dot"></div>
+    SIRH · Intelligence Artificielle · Nouvelle Génération
+  </div>
+
+  <h1 class="hero-title">
+    Le SIRH qui<br>
+    <em>pense avant vous</em>
+  </h1>
+
+  <p class="hero-tagline">
+    Centralisez, automatisez et prédisez.<br>
+    Une IA RH au service de l'humain.
+  </p>
+
+  <div class="hero-ctas">
+    <button class="btn-hero-primary">Démarrer gratuitement</button>
+    <button class="btn-hero-ghost">Voir la démo live →</button>
+  </div>
+
+  <!-- DASHBOARD PREVIEW -->
+  <div class="hero-visual">
+    <div class="dashboard-frame">
+      <!-- Top bar -->
+      <div class="dash-topbar">
+        <div class="dash-dots">
+          <div class="dash-dot dot-red"></div>
+          <div class="dash-dot dot-yellow"></div>
+          <div class="dash-dot dot-green"></div>
+        </div>
+        <div class="dash-title-bar">ORIA Dashboard — Vue IA · Entreprise</div>
+        <div class="dash-status"><div class="status-dot"></div>IA Active</div>
+      </div>
+
+      <!-- Body -->
+      <div class="dash-body">
+        <!-- Sidebar -->
+        <div class="dash-sidebar">
+          <div class="dash-section-label">Principal</div>
+          <div class="dash-nav-item active"><span class="dash-nav-icon">◈</span>Tableau de bord</div>
+          <div class="dash-nav-item"><span class="dash-nav-icon">◉</span>Collaborateurs</div>
+          <div class="dash-nav-item"><span class="dash-nav-icon">◐</span>Recrutement</div>
+          <div class="dash-nav-item"><span class="dash-nav-icon">◑</span>Formation</div>
+          <div class="dash-section-label">Finance</div>
+          <div class="dash-nav-item"><span class="dash-nav-icon">◧</span>Paie & DSN</div>
+          <div class="dash-nav-item"><span class="dash-nav-icon">◨</span>Temps & GTA</div>
+          <div class="dash-section-label">IA</div>
+          <div class="dash-nav-item"><span class="dash-nav-icon">✦</span>Prédictions</div>
+          <div class="dash-nav-item"><span class="dash-nav-icon">◈</span>Analytics RH</div>
+        </div>
+
+        <!-- Main content -->
+        <div class="dash-main">
+          <div class="dash-header-row">
+            <div class="dash-page-title">Vue d'ensemble · Novembre 2025</div>
+            <div class="dash-ai-badge"><div class="ai-pulse"></div>IA · 3 insights</div>
+          </div>
+
+          <!-- KPIs -->
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <div class="kpi-label">Effectif total</div>
+              <div class="kpi-value kpi-gold">1 247</div>
+              <div class="kpi-delta">↑ +12 ce mois</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Taux de rétention</div>
+              <div class="kpi-value kpi-green">94.2%</div>
+              <div class="kpi-delta">↑ +1.8% vs N-1</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Postes ouverts</div>
+              <div class="kpi-value kpi-cyan">38</div>
+              <div class="kpi-delta">↓ -5 vs oct.</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Budget masse sal.</div>
+              <div class="kpi-value kpi-rose">98.4%</div>
+              <div class="kpi-delta">→ conforme</div>
+            </div>
+          </div>
+
+          <!-- Charts -->
+          <div class="chart-row">
+            <div class="chart-card">
+              <div class="chart-card-title">Recrutements / mois · 2025</div>
+              <div class="mini-bars">
+                <div class="mini-bar" style="height:30%;animation-delay:0.0s"></div>
+                <div class="mini-bar" style="height:45%;animation-delay:0.05s"></div>
+                <div class="mini-bar" style="height:40%;animation-delay:0.1s"></div>
+                <div class="mini-bar" style="height:65%;animation-delay:0.15s"></div>
+                <div class="mini-bar" style="height:55%;animation-delay:0.2s"></div>
+                <div class="mini-bar" style="height:80%;animation-delay:0.25s"></div>
+                <div class="mini-bar" style="height:72%;animation-delay:0.3s"></div>
+                <div class="mini-bar" style="height:90%;animation-delay:0.35s"></div>
+                <div class="mini-bar" style="height:85%;animation-delay:0.4s"></div>
+                <div class="mini-bar" style="height:95%;animation-delay:0.45s"></div>
+                <div class="mini-bar" style="height:88%;animation-delay:0.5s"></div>
+              </div>
+              <div class="ai-insight" style="margin-top:14px">
+                <span class="ai-icon">✦</span>
+                <div class="ai-text"><strong>Prédiction IA :</strong> +18% de départs probables en Q1 2026 dans le pôle commercial. Action recommandée : plan de rétention.</div>
+              </div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-card-title">Répartition effectifs</div>
+              <div class="donut-placeholder"></div>
+              <div class="donut-legend">
+                <div class="dl-item"><div class="dl-dot" style="background:var(--gold)"></div>Cadres 42%</div>
+                <div class="dl-item"><div class="dl-dot" style="background:var(--cyan)"></div>Techniciens 23%</div>
+                <div class="dl-item"><div class="dl-dot" style="background:var(--green)"></div>Employés 17%</div>
+                <div class="dl-item"><div class="dl-dot" style="background:var(--ink4);border:1px solid var(--border)"></div>Autres 18%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div id="ticker">
+  <div class="marquee-wrap">
+    <div class="ticker-track">
+      <div class="tick-item"><span class="tick-label">TAUX ADOPTION IA</span><span class="tick-value">+340%</span><span class="tick-delta">↑</span></div>
+      <div class="tick-item"><span class="tick-label">CLIENTS ACTIFS</span><span class="tick-value">2 847</span></div>
+      <div class="tick-item"><span class="tick-label">ÉCONOMIES ADMIN</span><span class="tick-value">40h/mois</span><span class="tick-delta">↑</span></div>
+      <div class="tick-item"><span class="tick-label">SATISFACTION</span><span class="tick-value">4.9/5</span><span class="tick-delta">↑</span></div>
+      <div class="tick-item"><span class="tick-label">DONNÉES TRAITÉES</span><span class="tick-value">12.4M</span></div>
+      <div class="tick-item"><span class="tick-label">UPTIME</span><span class="tick-value">99.98%</span><span class="tick-delta">✓</span></div>
+      <div class="tick-item"><span class="tick-label">CONFORMITÉ RGPD</span><span class="tick-value">CERTIFIÉ</span></div>
+      <div class="tick-item"><span class="tick-label">DÉPLOIEMENT MOYEN</span><span class="tick-value">14 jours</span></div>
+      <!-- dupliqué pour boucle infinie -->
+      <div class="tick-item"><span class="tick-label">TAUX ADOPTION IA</span><span class="tick-value">+340%</span><span class="tick-delta">↑</span></div>
+      <div class="tick-item"><span class="tick-label">CLIENTS ACTIFS</span><span class="tick-value">2 847</span></div>
+      <div class="tick-item"><span class="tick-label">ÉCONOMIES ADMIN</span><span class="tick-value">40h/mois</span><span class="tick-delta">↑</span></div>
+      <div class="tick-item"><span class="tick-label">SATISFACTION</span><span class="tick-value">4.9/5</span><span class="tick-delta">↑</span></div>
+      <div class="tick-item"><span class="tick-label">DONNÉES TRAITÉES</span><span class="tick-value">12.4M</span></div>
+      <div class="tick-item"><span class="tick-label">UPTIME</span><span class="tick-value">99.98%</span><span class="tick-delta">✓</span></div>
+      <div class="tick-item"><span class="tick-label">CONFORMITÉ RGPD</span><span class="tick-value">CERTIFIÉ</span></div>
+      <div class="tick-item"><span class="tick-label">DÉPLOIEMENT MOYEN</span><span class="tick-value">14 jours</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGOS MARQUEE -->
+<div id="logos">
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Groupe Renault</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Décathlon Pro</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">BNP Paribas</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Capgemini</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Air France</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">L'Oréal Group</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Total Energies</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Sodexo</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Bouygues</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">AXA</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Michelin</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Safran</span><span class="marquee-sep">·</span>
+      <!-- duplicate -->
+      <span class="marquee-item">Groupe Renault</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Décathlon Pro</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">BNP Paribas</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Capgemini</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Air France</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">L'Oréal Group</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Total Energies</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Sodexo</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Bouygues</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">AXA</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Michelin</span><span class="marquee-sep">·</span>
+      <span class="marquee-item">Safran</span><span class="marquee-sep">·</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div id="features">
+  <div class="features-layout">
+    <div class="features-sticky">
+      <p class="eyebrow reveal">L'IA au cœur</p>
+      <h2 class="section-title reveal d1">Une intelligence<br><strong>qui anticipe,<br>qui agit.</strong></h2>
+      <p class="section-body reveal d2">ORIA ne se contente pas de stocker vos données RH. Elle les analyse en continu, détecte les signaux faibles et vous propose des actions concrètes — avant que les problèmes ne se posent.</p>
+      <div style="margin-top:40px" class="reveal d3">
+        <div style="display:flex;gap:32px;flex-wrap:wrap">
+          <div>
+            <div style="font-family:var(--font-serif);font-size:42px;font-weight:300;color:var(--gold)">340%</div>
+            <div style="font-size:12px;color:var(--cream3);margin-top:4px">gain de productivité RH</div>
+          </div>
+          <div>
+            <div style="font-family:var(--font-serif);font-size:42px;font-weight:300;color:var(--gold)">14j</div>
+            <div style="font-size:12px;color:var(--cream3);margin-top:4px">déploiement complet</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-cards reveal d2">
+      <div class="feat-card active">
+        <div class="feat-head">
+          <div class="feat-icon">✦</div>
+          <div class="feat-name">IA Prédictive RH</div>
+        </div>
+        <div class="feat-desc">Anticipez le turnover, les pics de recrutement et les besoins en formation. Notre modèle analyse 200+ signaux pour prédire les tendances à 6 et 12 mois.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-head">
+          <div class="feat-icon">◈</div>
+          <div class="feat-name">Automatisation intelligente</div>
+        </div>
+        <div class="feat-desc">Workflows RH auto-déclenchés, relances intelligentes, génération de documents, validation multi-niveaux. Éliminez 80% des tâches manuelles.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-head">
+          <div class="feat-icon">◉</div>
+          <div class="feat-name">People Analytics temps réel</div>
+        </div>
+        <div class="feat-desc">Tableaux de bord vivants, corrélations cachées entre données RH et performance, alertes proactives. Décidez sur des faits, pas sur des intuitions.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-head">
+          <div class="feat-icon">◐</div>
+          <div class="feat-name">Assistant IA conversationnel</div>
+        </div>
+        <div class="feat-desc">Posez vos questions en langage naturel. "Qui sont mes collaborateurs à risque de départ ce trimestre ?" ORIA répond en secondes avec sources et recommandations.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-head">
+          <div class="feat-icon">◑</div>
+          <div class="feat-name">Conformité RGPD by design</div>
+        </div>
+        <div class="feat-desc">Hébergement souverain France, chiffrement de bout en bout, audit trail complet, gestion des consentements automatisée. Votre DPO dormira mieux.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-head">
+          <div class="feat-icon">◧</div>
+          <div class="feat-name">Intégrations natives</div>
+        </div>
+        <div class="feat-desc">Connecteurs natifs avec SAP, Sage, Cegid, Teams, Slack, Outlook, ADP. API REST ouverte. Tout votre écosystème parle à ORIA.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="gold-line"></div>
+
+<!-- MODULES -->
+<div id="modules">
+  <div class="section">
+    <div class="modules-header">
+      <div>
+        <p class="eyebrow reveal">Couverture complète</p>
+        <h2 class="section-title reveal d1">9 modules.<br><strong>Un seul outil.</strong></h2>
+      </div>
+      <p class="section-body reveal d2">De la base RH au reporting prédictif, chaque module est pensé pour travailler avec les autres — et avec votre IA personnelle.</p>
+    </div>
+    <div class="modules-grid reveal d1">
+      <div class="mod-cell">
+        <div class="mod-num">MODULE 01</div>
+        <span class="mod-icon">🗂️</span>
+        <div class="mod-name">Core HR</div>
+        <div class="mod-desc">Dossiers collaborateurs unifiés, org chart dynamique, conformité RGPD intégrée.</div>
+        <span class="mod-tag">Fondation</span>
+      </div>
+      <div class="mod-cell">
+        <div class="mod-num">MODULE 02</div>
+        <span class="mod-icon">📋</span>
+        <div class="mod-name">Admin & Contrats</div>
+        <div class="mod-desc">Génération automatique de documents, GED, signatures électroniques, archivage légal.</div>
+        <span class="mod-tag">IA</span>
+      </div>
+      <div class="mod-cell">
+        <div class="mod-num">MODULE 03</div>
+        <span class="mod-icon">⏱️</span>
+        <div class="mod-name">GTA Intelligent</div>
+        <div class="mod-desc">Pointage mobile, plannings optimisés par IA, détection anomalies, conformité légale.</div>
+        <span class="mod-tag">IA</span>
+      </div>
+      <div class="mod-cell">
+        <div class="mod-num">MODULE 04</div>
+        <span class="mod-icon">🎯</span>
+        <div class="mod-name">Recrutement ATS+</div>
+        <div class="mod-desc">Matching IA CV/fiche de poste, scoring candidats, entretiens vidéo intégrés, onboarding automatisé.</div>
+        <span class="mod-tag">IA Avancée</span>
+      </div>
+      <div class="mod-cell">
+        <div class="mod-num">MODULE 05</div>
+        <span class="mod-icon">📚</span>
+        <div class="mod-name">LMS Formation</div>
+        <div class="mod-desc">Plans de formation prédictifs, e-learning adaptatif, évaluations, certifications, budget formation.</div>
+        <span class="mod-tag">IA</span>
+      </div>
+      <div class="mod-cell">
+        <div class="mod-num">MODULE 06</div>
+        <span class="mod-icon">💰</span>
+        <div class="mod-name">Paie & DSN</div>
+        <div class="mod-desc">Moteur de paie certifié, DSN automatique, variables de paie IA, bulletins dématérialisés.</div>
+        <span class="mod-tag">Certifié</span>
+      </div>
+      <div class="mod-cell">
+        <div class="mod-num">MODULE 07</div>
+        <span class="mod-icon">⭐</span>
+        <div class="mod-name">Performance 360°</div>
+        <div class="mod-desc">OKR, entretiens guidés par IA, feedback continu, plans de succession, mobilité interne.</div>
+        <span class="mod-tag">IA</span>
+      </div>
+      <div class="mod-cell">
+        <div class="mod-num">MODULE 08</div>
+        <span class="mod-icon">📊</span>
+        <div class="mod-name">People Analytics</div>
+        <div class="mod-desc">Dashboards temps réel, 50+ KPIs, prédictions turnover/absentéisme, rapports automatisés.</div>
+        <span class="mod-tag">IA Avancée</span>
+      </div>
+      <div class="mod-cell">
+        <div class="mod-num">MODULE 09</div>
+        <span class="mod-icon">🤖</span>
+        <div class="mod-name">Assistant IA ORIA</div>
+        <div class="mod-desc">Votre copilote RH conversationnel. Requêtes en langage naturel, synthèses automatiques, alertes proactives.</div>
+        <span class="mod-tag">Exclusif</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="gold-line"></div>
+
+<!-- PRICING -->
+<div id="pricing">
+  <div class="section">
+    <p class="eyebrow reveal">Investissement</p>
+    <h2 class="section-title reveal d1">Tarifs transparents.<br><strong>Valeur immédiate.</strong></h2>
+    <p class="section-body reveal d2">Chaque plan inclut l'onboarding, la formation et le support dédié. Sans surprise.</p>
+    <div class="pricing-grid reveal d2">
+      <div class="price-card">
+        <div class="price-tier">Essentiel</div>
+        <div class="price-amount">990 <span>€</span></div>
+        <div class="price-period">/ mois · jusqu'à 100 collaborateurs</div>
+        <ul class="price-features">
+          <li><span class="pf-check">✦</span>Core HR + Admin + GTA</li>
+          <li><span class="pf-check">✦</span>Paie & DSN intégrés</li>
+          <li><span class="pf-check">✦</span>App mobile collaborateurs</li>
+          <li><span class="pf-check">✦</span>Support email sous 24h</li>
+          <li><span class="pf-check">✦</span>3 utilisateurs admin</li>
+          <li style="opacity:0.35"><span class="pf-check">✦</span>IA Prédictive (non inclus)</li>
+          <li style="opacity:0.35"><span class="pf-check">✦</span>Assistant IA (non inclus)</li>
+        </ul>
+        <button class="btn-price btn-price-outline">Commencer</button>
+      </div>
+      <div class="price-card featured">
+        <div class="price-tier">Professionnel · ★ Populaire</div>
+        <div class="price-amount">2 490 <span>€</span></div>
+        <div class="price-period">/ mois · jusqu'à 500 collaborateurs</div>
+        <ul class="price-features">
+          <li><span class="pf-check">✦</span>Tous modules Essentiel +</li>
+          <li><span class="pf-check">✦</span>ATS Recrutement + LMS Formation</li>
+          <li><span class="pf-check">✦</span>Performance 360° + OKR</li>
+          <li><span class="pf-check">✦</span><strong style="color:var(--gold)">IA Prédictive incluse</strong></li>
+          <li><span class="pf-check">✦</span>People Analytics avancés</li>
+          <li><span class="pf-check">✦</span>Intégrations illimitées</li>
+          <li><span class="pf-check">✦</span>Support prioritaire 4h</li>
+        </ul>
+        <button class="btn-price btn-price-gold">Démarrer l'essai</button>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Entreprise</div>
+        <div class="price-amount" style="font-size:38px">Sur mesure</div>
+        <div class="price-period">/ collaborateurs illimités</div>
+        <ul class="price-features">
+          <li><span class="pf-check">✦</span>Tout le plan Pro +</li>
+          <li><span class="pf-check">✦</span><strong style="color:var(--gold)">Assistant IA ORIA dédié</strong></li>
+          <li><span class="pf-check">✦</span>Hébergement souverain privé</li>
+          <li><span class="pf-check">✦</span>Modèle IA fine-tuné sur vos data</li>
+          <li><span class="pf-check">✦</span>CSM & consultant RH dédié</li>
+          <li><span class="pf-check">✦</span>SLA 99.99% garanti</li>
+          <li><span class="pf-check">✦</span>Support 24/7 téléphone</li>
+        </ul>
+        <button class="btn-price btn-price-outline">Contacter les ventes</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="gold-line"></div>
+
+<!-- TESTIMONIALS -->
+<div id="testimonials">
+  <div class="section">
+    <p class="eyebrow reveal">Ils font confiance à ORIA</p>
+    <h2 class="section-title reveal d1">Nos clients<br><strong>témoignent.</strong></h2>
+    <div class="testi-grid reveal d2">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"ORIA a réduit notre temps de traitement administratif de 60%. L'IA prédictive nous a alertés sur un risque de départ massif — 3 mois avant qu'il ne survienne."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">ML</div>
+          <div>
+            <div class="testi-name">Marie-Laure Fontaine</div>
+            <div class="testi-role">DRH Groupe · 1 200 collaborateurs</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"L'assistant IA répond à mes questions RH en langage naturel. Je génère un rapport d'analyse en 30 secondes là où il me fallait une demi-journée avant."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">TD</div>
+          <div>
+            <div class="testi-name">Thomas Durand</div>
+            <div class="testi-role">DAF & RH · ETI industrielle · 340 salariés</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <div class="testi-quote">"Déploiement en 12 jours seulement. L'équipe ORIA nous a accompagnés pas à pas. ROI atteint dès le 3ème mois. Jamais vu ça sur un projet SIRH."</div>
+        <div class="testi-author">
+          <div class="testi-avatar">SC</div>
+          <div>
+            <div class="testi-name">Sophie Carrier</div>
+            <div class="testi-role">DRH · Groupe retail · 2 800 collaborateurs</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<div id="cta-final">
+  <div class="cta-bg-text">ORIA</div>
+  <div class="cta-inner">
+    <p class="eyebrow reveal" style="justify-content:center">Prêt à transformer vos RH ?</p>
+    <h2 class="section-title reveal d1">
+      Commencez votre<br>
+      <em style="font-family:var(--font-serif);font-style:italic;background:linear-gradient(135deg,var(--gold2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">révolution RH</em>
+    </h2>
+    <p class="section-body reveal d2" style="text-align:center;margin:0 auto 48px">
+      Démo personnalisée de 45 min avec un expert ORIA.<br>Aucun engagement. Prise en main immédiate.
+    </p>
+    <div class="cta-btns reveal d3">
+      <button class="btn-hero-primary">Réserver ma démo gratuite</button>
+      <button class="btn-hero-ghost">Lire les études de cas →</button>
+    </div>
+    <div class="cta-guarantee reveal d4">
+      ✦ &nbsp;14 jours d'essai gratuit &nbsp;·&nbsp; Sans carte bancaire &nbsp;·&nbsp; Annulable à tout moment
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">ORIA</div>
+      <div class="footer-tagline">Le SIRH IA de nouvelle génération.<br>Pensé pour les équipes RH ambitieuses.</div>
+      <div style="margin-top:24px;display:flex;gap:12px">
+        <span style="font-family:var(--font-mono);font-size:9px;padding:4px 10px;border:1px solid var(--border);color:var(--cream3);letter-spacing:0.1em">RGPD COMPLIANT</span>
+        <span style="font-family:var(--font-mono);font-size:9px;padding:4px 10px;border:1px solid var(--border);color:var(--cream3);letter-spacing:0.1em">HDS CERTIFIÉ</span>
+        <span style="font-family:var(--font-mono);font-size:9px;padding:4px 10px;border:1px solid var(--border);color:var(--cream3);letter-spacing:0.1em">ISO 27001</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Produit</h5>
+      <ul>
+        <li><a href="#">Fonctionnalités</a></li>
+        <li><a href="#">Modules SIRH</a></li>
+        <li><a href="#">IA & Prédictions</a></li>
+        <li><a href="#">Intégrations</a></li>
+        <li><a href="#">Sécurité</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Ressources</h5>
+      <ul>
+        <li><a href="#">Documentation</a></li>
+        <li><a href="#">Blog RH</a></li>
+        <li><a href="#">Études de cas</a></li>
+        <li><a href="#">Webinaires</a></li>
+        <li><a href="#">API Reference</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Entreprise</h5>
+      <ul>
+        <li><a href="#">À propos</a></li>
+        <li><a href="#">Carrières</a></li>
+        <li><a href="#">Partenaires</a></li>
+        <li><a href="#">Presse</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 ORIA SaaS. Tous droits réservés.</span>
+    <span>Politique de confidentialité · CGU · Mentions légales</span>
+  </div>
+</footer>
+
+<script>
+// ─── CURSOR ─────────────────────────────────────────────────────────────────
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx + 'px';
+  cursor.style.top = my + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('button, a, .feat-card, .mod-cell, .testi-card, .dash-nav-item').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.width = '20px';
+    cursor.style.height = '20px';
+    ring.style.width = '56px';
+    ring.style.height = '56px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.width = '10px';
+    cursor.style.height = '10px';
+    ring.style.width = '36px';
+    ring.style.height = '36px';
+  });
+});
+
+// ─── SCROLL REVEAL ───────────────────────────────────────────────────────────
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ─── NAV SCROLL ──────────────────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.style.background = window.scrollY > 30
+    ? 'rgba(8,9,13,0.95)'
+    : 'rgba(8,9,13,0.7)';
+}, { passive: true });
+
+// ─── FEATURE CARDS ACTIVE ────────────────────────────────────────────────────
+document.querySelectorAll('.feat-card').forEach(card => {
+  card.addEventListener('mouseenter', () => {
+    document.querySelectorAll('.feat-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+  });
+});
+
+// ─── PARALLAX HERO ──────────────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  document.querySelector('.hero-visual').style.transform = `translateY(${y * 0.12}px)`;
+  document.querySelectorAll('.hero-glow').forEach((g, i) => {
+    g.style.transform = `translateX(-50%) translateY(${y * (0.06 + i * 0.03)}px)`;
+  });
+}, { passive: true });
+
+// ─── DASHBOARD NAV INTERACTION ──────────────────────────────────────────────
+document.querySelectorAll('.dash-nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.dash-nav-item').forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+  });
+});
+
+// ─── BAR CHART ANIMATION ON HOVER ───────────────────────────────────────────
+document.querySelectorAll('.mini-bar').forEach(bar => {
+  bar.addEventListener('mouseenter', () => { bar.style.opacity = '1'; });
+  bar.addEventListener('mouseleave', () => { bar.style.opacity = '0.7'; });
+});
+</script>
+</body>
+</html>
